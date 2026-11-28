@@ -8,6 +8,7 @@ ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split("
 # Application definition
 
 INSTALLED_APPS = [
+    "accounts",
     "service_marketplace",
     "corsheaders",
     "rest_framework",
@@ -96,6 +97,14 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# API принимает access-токен из заголовка Authorization: Bearer <token>.
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
+}
 
 # Разрешаем запросы к API с локальных серверов React и Vue/Vite.
 CORS_URLS_REGEX = r"^/api/"
