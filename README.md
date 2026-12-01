@@ -50,11 +50,3 @@ docker compose exec web python manage.py createsuperuser
 
 Заказы сохраняются в истории. Услугу с заказами нельзя удалить, но можно
 установить ей `is_active: false`, чтобы скрыть её из публичного каталога.
-
-## Где читать код
-
-- `service_marketplace/models.py` — модели и связи таблиц.
-- `service_marketplace/serializers.py` — форматы запросов и проверка смены статусов.
-- `service_marketplace/views.py` — API каталога и заказов, ограничения видимости.
-- `accounts/` — регистрация, профиль и маршруты JWT.
-- `lr_06_rest_api/settings.py` — настройки DRF, PostgreSQL, CORS и Swagger.
