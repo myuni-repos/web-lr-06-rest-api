@@ -55,13 +55,7 @@ class ServiceViewSet(viewsets.ModelViewSet):
             raise ValidationError("У услуги есть заказы. Вместо удаления деактивируйте её.") from error
 
 
-class OrderViewSet(
-    mixins.CreateModelMixin,
-    mixins.ListModelMixin,
-    mixins.RetrieveModelMixin,
-    mixins.UpdateModelMixin,
-    viewsets.GenericViewSet,
-):
+class OrderViewSet(viewsets.ModelViewSet):
     queryset = Order.objects.select_related("service")
     serializer_class = OrderSerializer
     http_method_names = ["get", "post", "patch", "head", "options"]

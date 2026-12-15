@@ -3,7 +3,7 @@ admin credits:
     email: admin@example.com
     password: D2f#09ad3
 
-test user(executor):
+test user(provider):
     username: test_user
     password: test0q398hg
 

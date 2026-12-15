@@ -1,4 +1,5 @@
 import os
+from datetime import timedelta
 
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-local-development-key-only")
 DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
